@@ -1,0 +1,81 @@
+/* --- Corrected Car-Themed Background Animation --- */
+
+body {
+    background-color: #121212;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh; /* Ensures background covers full screen */
+    position: relative;
+    /* Subtle grid texture */
+    background-image: linear-gradient(rgba(255, 255, 255, .02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .02) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+    /* Light Stream 1 */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 15%;
+        left: -150%;
+        width: 300%;
+        height: 12px;
+        background: linear-gradient(90deg, transparent 0%, rgba(220, 53, 69, 0.15) 50%, transparent 100%);
+        box-shadow: 0 0 30px rgba(220, 53, 69, 0.1);
+        transform: rotate(-12deg);
+        z-index: -1;
+        animation: digital-drift 8s infinite linear;
+    }
+
+    /* Light Stream 2 */
+    body::after {
+        content: "";
+        position: fixed;
+        bottom: 20%;
+        left: -150%;
+        width: 300%;
+        height: 8px;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        transform: rotate(10deg);
+        z-index: -2;
+        animation: digital-drift 12s infinite 2s linear;
+    }
+
+/* Fixed Keyframes Logic */
+@keyframes digital-drift {
+    0% {
+        left: -200%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* Fix Navbar and Layout for Dark Theme */
+.navbar, footer {
+    background-color: rgba(18, 18, 18, 0.95) !important;
+    border-bottom: 1px solid #333;
+}
+
+.nav-link, .navbar-brand, footer, .text-dark {
+    color: #e0e0e0 !important;
+}
+
+/* Ensure the main container is visible over the background */
+.container {
+    position: relative;
+    z-index: 10;
+}
